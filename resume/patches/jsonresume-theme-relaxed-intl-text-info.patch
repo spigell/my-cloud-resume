@@ -1,0 +1,13 @@
+diff --git a/src/resume.htmls b/src/resume.htmls
+index 214aed4..f7a2c3b 100644
+--- a/src/resume.htmls
++++ b/src/resume.htmls
+@@ -36,7 +36,7 @@ const $size = @resume.meta?.\x-size || \10pt
+ 
+ const $lang = @resume.meta?.\x-lang || \en
+ 
+-const $dir = new Intl.Locale($lang).text-info.direction
++const $dir = new Intl.Locale($lang).get-text-info!.direction
+ 
+ const $i18n = @lib.i18n $lang
+ 
