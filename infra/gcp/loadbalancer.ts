@@ -1,7 +1,6 @@
 import * as gcp from '@pulumi/gcp';
 import { GCPClassic } from './loadbalancer/gcp-classic';
 import { Traefik } from './loadbalancer/kubernetes-traefik';
-import { LBConfig } from './index';
 
 const resumePath = '/resume.html';
 const startPath = '/start.html';
@@ -19,7 +18,6 @@ export class Loadbalancer {
     name: string,
     region: string,
     domains: string[],
-    config: LBConfig,
     proxy: gcp.cloudrun.Service,
   ) {
     switch (this.kind) {
@@ -31,7 +29,6 @@ export class Loadbalancer {
           resumePath: resumePath,
           startPath: startPath,
           pdfPath: pdfPath,
-          config: config.traefik,
         };
         return new Traefik(traefikParams).deploy();
       case 'gcp/classic':

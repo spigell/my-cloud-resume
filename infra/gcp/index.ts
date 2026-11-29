@@ -3,7 +3,6 @@ import * as storage from './storage';
 import * as loadbalancer from './loadbalancer';
 import * as proxy from './gcs-proxy';
 import * as frontend from './frontend';
-import { K8sTraefikConfig } from './loadbalancer/kubernetes-traefik';
 
 const config = new pulumi.Config('gcp');
 const project = config.require('project');
@@ -11,7 +10,6 @@ const region = config.require('region');
 
 export type GCP = {
   loadbalancers: {
-    config: LBConfig;
     primary: string;
     backup: string;
   };
@@ -34,10 +32,6 @@ type GCSConfig = {
   proxy: {
     image: string;
   };
-};
-
-export type LBConfig = {
-  traefik: K8sTraefikConfig;
 };
 
 export class Resume {
@@ -63,24 +57,12 @@ export class Resume {
     const lb = new loadbalancer.Loadbalancer();
     lb.setKind(this.config.loadbalancers.primary);
 
-    const urls = lb.deploy(
-      this.project,
-      this.region,
-      domains,
-      this.config.loadbalancers.config,
-      deployedProxy,
-    );
+    const urls = lb.deploy(this.project, this.region, domains, deployedProxy);
 
     if (this.config.loadbalancers.backup) {
       const backupLb = new loadbalancer.Loadbalancer();
       backupLb.setKind(this.config.loadbalancers.backup);
-      backupLb.deploy(
-        this.project,
-        this.region,
-        domains,
-        this.config.loadbalancers.config,
-        deployedProxy,
-      );
+      backupLb.deploy(this.project, this.region, domains, deployedProxy);
     }
 
     frontend.Deploy(bucket);
