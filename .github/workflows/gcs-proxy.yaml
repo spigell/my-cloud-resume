@@ -53,12 +53,21 @@ jobs:
           push: true
           tags: |
             ${{ steps.docker-tag.outputs.TAG }}
-      # Need to update pulumi configuration
+      # Same CLI version as the preview job in pulumi-env-update.yaml.
+      - name: Install pulumi cli
+        uses: pulumi/actions@v7
+        with:
+          pulumi-version: 3.142.0
+      # Need to update pulumi configuration. Setting a plain value only needs
+      # the gs:// backend from infra/Pulumi.yaml (the stack must exist); it
+      # does not decrypt the KMS secrets or run the Node program, so no
+      # passphrase or yarn install is needed. The backend credentials are the
+      # ones pulumi-env-update.yaml uses for stack production.
       - name: Set gcs proxy image to pulumi configuration
         working-directory: infra
         run: pulumi config set --path my-cloud-resume:resume.gcp.gcs.proxy.image ${{ steps.docker-tag.outputs.TAG }} -s production
         env:
-          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_UPLOADER_CREDENTIALS }}
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
       - uses: devops-infra/action-commit-push@master
         id: commit-push
         with:
