@@ -9,7 +9,7 @@ Frontend assets live in `frontend/`, containing `resume.html`, `styles.css`, and
 - `cd resume && make dev-build-website-resume` – builds the default website resume and copies it to `frontend/resume.html` for local preview.
 - `yarn build:pdf` – calls `make build-pdf` inside `resume/`, cloning the JSON Resume theme, patching icons/fonts, and emitting PDFs named `sergei-chukh-resume-<variant>.pdf`.
 - `yarn update:hh-resumes` – uploads resume variants to HeadHunter; requires `HH_TOKEN`.
-- `pulumi preview --stack dev --cwd infra` – validates infra changes for the targeted stack. The Pulumi program runs through tsx (`main`: `index.ts`, `typescript: false`, `nodeargs: '--import tsx --no-warnings'`). Do not go back to ts-node: it cannot load TypeScript 7.
+- `pulumi preview --stack production --cwd infra` – validates infra changes for the targeted stack. The Pulumi program runs through tsx (`main`: `index.ts`, `typescript: false`, `nodeargs: '--import tsx --no-warnings'`). Do not go back to ts-node: it cannot load TypeScript 7.
 
 ## Coding Style & Naming Conventions
 TypeScript and JavaScript use 2-space indentation, single quotes, and trailing commas; no git hook formats code, so run `yarn prettier --write <paths>` on the files you touch before committing. Filenames stay kebab-case (`sre-support-engineer-en.ts`). CSS utility rules belong in `frontend/additional.css`, while `styles.css` holds base typography/layout. Resume variant IDs follow `<role>-<language>` and should match filenames in `resume/src/data/common/`.

@@ -6,7 +6,7 @@ To view my cloud resume, visit <https://sergeichukh.cloud/resume.html>.
 
 ## Architecture
 
-This cloud resume is hosted on GCS, served through Cloudflare CDN and the routing is handled by Traefik. All non-GCP infrastructure is deployed in the GKE cluster. The deployment process is automated using GitHub Actions, which builds and deploys the code to the GCS bucket whenever changes are pushed to the production branch. Deployment is handled via Pulumi.
+This cloud resume is hosted on GCS, served through Cloudflare CDN and the routing is handled by Traefik. All non-GCP infrastructure is deployed in the GKE cluster. The deployment process is automated using GitHub Actions, which builds and deploys the code to the GCS bucket whenever changes are pushed to the `main` branch. Deployment is handled via Pulumi.
 
 Tools used
 

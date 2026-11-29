@@ -2,7 +2,7 @@ name: Build and upload the GCS proxy
 on:
   push:
     branches:
-      - 'production'
+      - 'main'
     paths:
       - '.github/workflows/gcs-proxy.yaml'
 
@@ -52,7 +52,7 @@ jobs:
       # Need to update pulumi configuration
       - name: Set gcs proxy image to pulumi configuration
         working-directory: infra
-        run: pulumi config set --path my-cloud-resume:resume.gcp.gcs.proxy.image ${{ steps.docker-tag.outputs.TAG }} -s ${{ github.ref_name }}
+        run: pulumi config set --path my-cloud-resume:resume.gcp.gcs.proxy.image ${{ steps.docker-tag.outputs.TAG }} -s production
         env:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_UPLOADER_CREDENTIALS }}
       - uses: devops-infra/action-commit-push@master
@@ -68,7 +68,7 @@ jobs:
         with:
           github_token: ${{ github.token }}
           source_branch: ${{ steps.commit-push.outputs.branch_name }}
-          target_branch: ${{ github.ref_name }}
+          target_branch: main
           title: '[AUTO] Update version of gcs-proxy'
           reviewer: spigell
           assignee: spigell
