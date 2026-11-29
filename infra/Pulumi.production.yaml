@@ -14,6 +14,6 @@ config:
           type: cloudflare
       gcs:
         proxy:
-          image: us-central1-docker.pkg.dev/spigell-resume-production/resume-images/gcp-proxy:2bee0b
+          image: us-central1-docker.pkg.dev/spigell-resume-production/resume-images/gcp-proxy:2bee0b-33c07e8
       loadbalancers:
         primary: kubernetes/traefik
