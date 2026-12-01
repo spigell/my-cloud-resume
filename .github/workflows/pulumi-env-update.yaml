@@ -53,7 +53,7 @@ jobs:
           wait-interval: 10
       - name: Download artifact
         id: download-artifact
-        uses: dawidd6/action-download-artifact@v27
+        uses: dawidd6/action-download-artifact@v28
         with:
           workflow: all-build-site-and-pdf.yaml
           workflow_conclusion: success
@@ -102,7 +102,7 @@ jobs:
           wait-interval: 10
       - name: Download artifact
         id: download-artifact
-        uses: dawidd6/action-download-artifact@v27
+        uses: dawidd6/action-download-artifact@v28
         with:
           workflow: all-build-site-and-pdf.yaml
           workflow_conclusion: success
