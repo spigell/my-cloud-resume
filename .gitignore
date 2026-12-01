@@ -1,8 +1,6 @@
 /bin/
-/node_modules/
 *.sublime-workspace
 node_modules
-.husky
 
 *.pdf
 

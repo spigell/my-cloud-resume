@@ -2,12 +2,13 @@ name: Build and upload the GCS proxy
 on:
   push:
     branches:
-      - 'production'
+      - 'main'
     paths:
       - '.github/workflows/gcs-proxy.yaml'
 
 env:
   REGISTRY: us-central1-docker.pkg.dev
+  GCP_PROJECT: spigell-resume-production
   GCS_REF: 2bee0b
 
 jobs:
@@ -37,24 +38,36 @@ jobs:
           registry: ${{ env.REGISTRY }}
           username: oauth2accesstoken
           password: ${{ steps.auth.outputs.access_token }}
+      # The tag combines the upstream ref with this repository's commit, so a
+      # new build never overwrites an image that production already runs.
       - name: Compute docker tag
         id: docker-tag
         run: >-
-          echo "TAG=${{ env.REGISTRY }}/${{ env.GCP_PROJECT }}/resume-images/gcp-proxy:${{ env.GCS_REF }}" >> $GITHUB_OUTPUT
+          echo "TAG=${{ env.REGISTRY }}/${{ env.GCP_PROJECT }}/resume-images/gcp-proxy:${{ env.GCS_REF }}-${GITHUB_SHA::7}" >> $GITHUB_OUTPUT
       - id: docker-push-tagged
         name: Tag Docker image and push to Google Artifact Registry
         uses: docker/build-push-action@v7
         with:
           context: backend/gcs-proxy
+          file: backend/gcs-proxy.Dockerfile
           push: true
           tags: |
             ${{ steps.docker-tag.outputs.TAG }}
-      # Need to update pulumi configuration
+      # Same CLI version as the preview job in pulumi-env-update.yaml.
+      - name: Install pulumi cli
+        uses: pulumi/actions@v7
+        with:
+          pulumi-version: 3.142.0
+      # Need to update pulumi configuration. Setting a plain value only needs
+      # the gs:// backend from infra/Pulumi.yaml (the stack must exist); it
+      # does not decrypt the KMS secrets or run the Node program, so no
+      # passphrase or yarn install is needed. The backend credentials are the
+      # ones pulumi-env-update.yaml uses for stack production.
       - name: Set gcs proxy image to pulumi configuration
         working-directory: infra
-        run: pulumi config set --path my-cloud-resume:resume.gcp.gcs.proxy.image ${{ steps.docker-tag.outputs.TAG }} -s ${{ github.ref_name }}
+        run: pulumi config set --path my-cloud-resume:resume.gcp.gcs.proxy.image ${{ steps.docker-tag.outputs.TAG }} -s production
         env:
-          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_UPLOADER_CREDENTIALS }}
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
       - uses: devops-infra/action-commit-push@master
         id: commit-push
         with:
@@ -68,7 +81,7 @@ jobs:
         with:
           github_token: ${{ github.token }}
           source_branch: ${{ steps.commit-push.outputs.branch_name }}
-          target_branch: ${{ github.ref_name }}
+          target_branch: main
           title: '[AUTO] Update version of gcs-proxy'
           reviewer: spigell
           assignee: spigell
