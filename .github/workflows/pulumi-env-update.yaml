@@ -2,8 +2,7 @@ name: Update an environment via pulumi
 on:
   push:
     branches:
-      - production
-      - dev
+      - main
     paths:
       - 'infra/**'
       - 'frontend/**'
@@ -20,8 +19,6 @@ jobs:
   preview:
     name: Preview
     runs-on: ubuntu-latest
-    environment:
-      name: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v7
       - uses: benjlevesque/short-sha@v5.0
@@ -40,7 +37,7 @@ jobs:
       - name: Setup Node LTS
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
       - name: Install dependencies
         run: yarn install
       - name: Install pulumi cli
@@ -56,7 +53,7 @@ jobs:
           wait-interval: 10
       - name: Download artifact
         id: download-artifact
-        uses: dawidd6/action-download-artifact@v27
+        uses: dawidd6/action-download-artifact@v28
         with:
           workflow: all-build-site-and-pdf.yaml
           workflow_conclusion: success
@@ -66,15 +63,12 @@ jobs:
         run: npx tsx ./automations.ts
         env:
           DRY_RUN: true
-          STACK_NAME: ${{ github.ref_name }}
+          STACK_NAME: production
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
   up:
     needs:
       - preview
     name: Deploy
-    environment:
-      name: ${{ github.ref_name }}
-      url: ${{ steps.get-env-url.outputs.url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -94,7 +88,7 @@ jobs:
       - name: Setup Node LTS
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
       - name: Installing dependencies
         run: yarn install
       - name: Install pulumi cli
@@ -108,7 +102,7 @@ jobs:
           wait-interval: 10
       - name: Download artifact
         id: download-artifact
-        uses: dawidd6/action-download-artifact@v27
+        uses: dawidd6/action-download-artifact@v28
         with:
           workflow: all-build-site-and-pdf.yaml
           workflow_conclusion: success
@@ -117,10 +111,10 @@ jobs:
       - name: Run pulumi update via automation API
         run: npx tsx ./automations.ts
         env:
-          STACK_NAME: ${{ github.ref_name }}
+          STACK_NAME: production
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
       - name: Get env url from pulumi output
         id: get-env-url
-        run: echo URL=$(pulumi stack output url -s ${{ github.ref_name }}) >> $GITHUB_OUTPUT
+        run: echo URL=$(pulumi stack output url -s production) >> $GITHUB_OUTPUT
         env:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}

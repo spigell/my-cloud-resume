@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import Handlebars from 'handlebars';
-import { Data, Work } from './src/data/common/types';
+import { Data, Skill } from './src/data/common/types';
 
 const getArgValue = (flags: string[]): string | undefined => {
   let result: string | undefined;
@@ -9,9 +9,10 @@ const getArgValue = (flags: string[]): string | undefined => {
   for (let i = 0; i < process.argv.length; i += 1) {
     if (flags.includes(process.argv[i])) {
       const nextValue = process.argv[i + 1];
-      if (nextValue) {
-        result = nextValue;
+      if (!nextValue || nextValue.startsWith('-')) {
+        throw new Error(`Missing value for ${process.argv[i]}`);
       }
+      result = nextValue;
     }
   }
 
@@ -54,7 +55,9 @@ Handlebars.registerHelper('formatDateRange', (start: string, end?: string) => {
   return end ? `${start} - ${end}` : start;
 });
 
-Handlebars.registerHelper('join', (arr: any[], sep: string) => arr.join(sep));
+Handlebars.registerHelper('join', (arr: Skill['keywords'], sep: string) =>
+  arr.join(sep),
+);
 
 const template = Handlebars.compile(templateSource);
 
@@ -83,14 +86,14 @@ const certificateLogos: Record<string, string> = {
 
 const certificatesArray = Object.entries(data.certificates).map(
   ([key, value]) => ({
-    ...(value as any),
+    ...value,
     logoClass: certificateLogos[key] || undefined,
   }),
 );
 
 const workArray = Object.entries(data.work).map(([key, value]) => ({
-  ...(value as any),
-  summaryHtml: (value as Work).summary
+  ...value,
+  summaryHtml: value.summary
     .split('\n')
     .map((l: string) => l.trim())
     .filter(Boolean)
