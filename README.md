@@ -4,6 +4,19 @@ This repository contains the source code and files for my cloud resume. The proj
 
 To view my cloud resume, visit <https://sergeichukh.cloud/resume.html>.
 
+## Build the website resume locally
+
+From the repository root, install dependencies and build the default `sre-devops-en` variant:
+
+```sh
+yarn install
+yarn build:website-resume
+```
+
+To build another variant, pass its name with `--variant` (or `-v`), for example `yarn build:website-resume --variant sre-devops-ru`. You can also set `RESUME_VARIANT`; the command-line option takes precedence.
+
+The build writes `resume/artifacts/resume-<variant>.html`. The default variant also writes `resume/artifacts/resume.html`.
+
 ## Architecture
 
 This cloud resume is hosted on GCS, served through Cloudflare CDN and the routing is handled by Traefik. All non-GCP infrastructure is deployed in the GKE cluster. The deployment process is automated using GitHub Actions, which builds and deploys the code to the GCS bucket whenever changes are pushed to the `main` branch. Deployment is handled via Pulumi.
