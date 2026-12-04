@@ -10,9 +10,10 @@ const getArgValue = (flags: string[]): string | undefined => {
   for (let i = 0; i < process.argv.length; i += 1) {
     if (flags.includes(process.argv[i])) {
       const nextValue = process.argv[i + 1];
-      if (nextValue) {
-        result = nextValue;
+      if (!nextValue || nextValue.startsWith('-')) {
+        throw new Error(`Missing value for ${process.argv[i]}`);
       }
+      result = nextValue;
     }
   }
 
