@@ -10,6 +10,7 @@ export enum StackLabel {
 }
 
 const experienceKeyMap: Record<WorkKey, keyof typeof personal.experience> = {
+  uspio: 'uspio',
   trading_startup: 'selfemployed',
   amarkets: 'amarkets',
   gaijin: 'gaijin',

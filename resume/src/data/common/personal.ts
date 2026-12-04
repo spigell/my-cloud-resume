@@ -12,8 +12,33 @@ export const education = {
 };
 
 export const experience = {
+  uspio: {
+    startDate: '2026-06',
+    stack: [
+      'AWS (EKS, S3, RDS, PrivateLink)',
+      'Hetzner Cloud',
+      'Kubernetes',
+      'Helm',
+      'werf',
+      'GitLab CI',
+      'Terraform',
+      'Ansible/AWX',
+      'Nexus',
+      'Grafana',
+      'VictoriaMetrics',
+      'VictoriaLogs',
+      'Kafka',
+      'RabbitMQ',
+      'ClickHouse',
+      'PostgreSQL',
+      'OpenSIPS',
+      'StackRox',
+      'AI coding agents (Claude Code, Codex)',
+    ],
+  },
   selfemployed: {
     startDate: '2024-12',
+    endDate: '2026-06',
     stack: [
       'GCP (GKE)',
       'Talos',
@@ -23,7 +48,7 @@ export const experience = {
       'Nodejs',
       'Pulumi',
       'Hetzner',
-      'Github',
+      'GitHub Actions',
     ],
   },
   amarkets: {
@@ -108,69 +133,100 @@ export const experience = {
 
 export const skills: Skill[] = [
   {
+    name: 'Cloud',
+    level: 'advanced',
+    keywords: ['AWS', 'GCP', 'Hetzner Cloud', 'Cloudflare'],
+  },
+  {
+    name: 'Kubernetes',
+    level: 'advanced',
+    keywords: ['K8S', 'K3S', 'Bare Metal', 'Helm', 'werf'],
+  },
+  {
+    name: 'IaC',
+    level: 'advanced',
+    keywords: ['Terraform', 'Pulumi', 'Ansible', 'Chef'],
+  },
+  {
+    name: 'CI/CD',
+    level: 'advanced',
+    keywords: ['GitLab CI', 'GitHub Actions', 'Jenkins', 'TeamCity'],
+  },
+  {
+    name: 'Monitoring',
+    level: 'advanced',
+    keywords: [
+      'Prometheus',
+      'VictoriaMetrics',
+      'Alertmanager',
+      'Grafana',
+      'Zabbix',
+      'Telegraf',
+    ],
+  },
+  {
+    name: 'Logging',
+    level: 'advanced',
+    keywords: ['ELK', 'Loki', 'VictoriaLogs', 'Datadog'],
+  },
+  {
+    name: 'Reliability',
+    level: 'advanced',
+    keywords: [
+      'SLI/SLO',
+      'Incident Response',
+      'RCA',
+      'Postmortem',
+      'On-call',
+      'Runbooks',
+    ],
+  },
+  {
+    name: 'Databases',
+    level: 'advanced',
+    keywords: [
+      'PostgreSQL',
+      'PgBouncer',
+      'MySQL',
+      'Redis',
+      'ClickHouse',
+      'MongoDB',
+    ],
+  },
+  {
+    name: 'Messaging',
+    level: 'intermediate',
+    keywords: ['RabbitMQ', 'Kafka'],
+  },
+  {
     name: 'Linux',
     level: 'advanced',
     keywords: ['Debian', 'Talos', 'RHEL'],
   },
   {
-    name: 'Monitoring',
+    name: 'Containers',
     level: 'advanced',
-    keywords: ['Prometheus', 'Grafana', 'Zabbix', 'Telegraf'],
+    keywords: ['Docker', 'Docker Swarm'],
   },
   {
-    name: 'Databases',
-    level: 'advanced',
-    keywords: ['PostgreSQL', 'MySQL', 'MongoDB'],
-  },
-  {
-    name: 'Incident Management',
-    level: 'advanced',
-    keywords: ['Incident Response', 'RCA', 'Postmortem', 'On-call'],
-  },
-  {
-    name: 'Logging',
-    level: 'advanced',
-    keywords: ['ELK', 'Loki', 'Datadog'],
-  },
-  {
-    name: 'Kubernetes',
-    level: 'advanced',
-    keywords: ['K8S', 'Helm'],
-  },
-  {
-    name: 'IaC',
-    level: 'advanced',
-    keywords: ['Pulumi', 'Terraform', 'Ansible', 'Chef'],
-  },
-  {
-    name: 'Cloud',
-    level: 'advanced',
-    keywords: ['AWS', 'GCP', 'Hetzner Cloud'],
-  },
-  {
-    name: 'Messaging',
+    name: 'Scripting',
     level: 'intermediate',
-    keywords: ['RabbitMQ'],
+    keywords: ['Go', 'Bash', 'Python', 'TypeScript'],
   },
   {
-    name: 'Golang',
-    level: 'intermediate',
-    keywords: ['Golang'],
-  },
-  {
-    name: 'Workload Orchestrator',
+    name: 'Security',
     level: 'advanced',
-    keywords: ['Kubernetes', 'Docker Swarm'],
-  },
-  {
-    name: 'CI/CD',
-    level: 'advanced',
-    keywords: ['GitLab CI', 'TeamCity', 'GitHub Actions'],
+    keywords: ['HashiCorp Vault', 'StackRox'],
   },
   {
     name: 'Web Servers',
     level: 'advanced',
     keywords: ['Nginx', 'Traefik'],
+  },
+  {
+    name: 'AI Tools',
+    level: 'advanced',
+    keywords: ['Claude Code', 'Codex', 'Gemini CLI'],
   },
 ];
 
@@ -196,7 +252,7 @@ export const certificates: { [key: string]: Certificate } = {
   rhce: {
     name: 'RHCE (Red Hat Certified Engineer)',
     date: '2020-12-01',
-    issuer: 'Unknown',
+    issuer: 'Red Hat',
     url: '',
   },
   cka: {

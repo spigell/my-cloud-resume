@@ -1,9 +1,16 @@
 import { Data } from './types';
 import { data as baseData } from './sre-devops-ru';
-import { commonEducation, commonLanguages } from './resume-common-data';
+import * as personal from './personal';
 import { createVariantWork, WorkKey } from './resume-variant-utils';
 
 const variantHighlights: Partial<Record<WorkKey, string[]>> = {
+  uspio: [
+    'Настроил алертинг в Grafana для ClickHouse, PostgreSQL, упавших задач и сбоев задач AWX.',
+    'Участвовал в учениях по отказоустойчивости SIP/OpenSIPS (13 сценариев отказа).',
+    'Внедрил шлюз доступа к Kubernetes с уровнями read-only, DBA и admin, включая кластер в AWS.',
+    'Использую AI-агентов для программирования (Claude Code, Codex) с инструкциями для агентов в репозиториях, чтобы ускорить расследование инцидентов, исследование инфраструктуры и планирование изменений.',
+    'Стек: AWS (EKS, RDS, PrivateLink), Hetzner Cloud, Kubernetes, Grafana, VictoriaMetrics, VictoriaLogs, ClickHouse, PostgreSQL, Kafka, RabbitMQ, OpenSIPS, Ansible/AWX',
+  ],
   trading_startup: [
     'Обеспечивал поддержку уровня L2/L3 и проводил RCA инцидентов для платформы крипто-трейдинговых ботов, напрямую интегрированной с крупнейшими CEX (Bybit, MEXC) и DEX (Uniswap).',
     'Создавал и актуализировал runbook-документацию по критическим сбоям API бирж (разрывы REST/WebSocket, лимиты запросов), снижая время реакции (triage) во время высокой волатильности рынка.',
@@ -45,10 +52,10 @@ export const data: Data = {
   basics: {
     ...baseData.basics,
     label: 'SRE / Инженер поддержки',
-    summary: `Инженер технической поддержки / SRE с сильным фокусом на Web3-инфраструктуру, эксплуатацию RPC-нод и enterprise cloud платформы. Имею практический опыт уровня L2/L3 в диагностике сложных проблем блокчейн-связности, деградации REST/WebSocket API и продуктивных кластеров Kubernetes. Выступаю связующим звеном между B2B клиентами, SRE и командами разработки: специализируюсь на преобразовании повторяющихся инцидентов в runbook-процессы, использовании AI-агентов для быстрого RCA, соблюдении строгих SLA под давлением и обеспечении максимального аптайма во время высокой волатильности рынков.`,
+    summary: `Инженер технической поддержки / SRE с опытом эксплуатации инфраструктуры более 10 лет (с 2016 года) и сильным фокусом на Web3-инфраструктуру, эксплуатацию RPC-нод и enterprise cloud платформы. Имею практический опыт уровня L2/L3 в диагностике сложных проблем блокчейн-связности, деградации REST/WebSocket API и продуктивных кластеров Kubernetes. Выступаю связующим звеном между B2B клиентами, SRE и командами разработки: превращаю повторяющиеся инциденты в runbook-процессы и алертинг, использую AI-агентов для быстрого RCA, соблюдаю строгие SLA под давлением. Работаю с AWS, GCP, Kubernetes (CKA/CKS), Terraform, Pulumi, Ansible, PostgreSQL и CI/CD (GitLab CI, GitHub Actions). Проживаю в Таиланде (UTC+7), ИП в Грузии; открыт для удалённой работы: полная или частичная занятость, B2B-контракт.`,
   },
-  education: commonEducation,
-  languages: commonLanguages,
+  education: baseData.education,
+  languages: baseData.languages,
   work: createVariantWork(variantHighlights, baseData.work),
   certificates: baseData.certificates,
   skills: [
@@ -57,25 +64,6 @@ export const data: Data = {
       level: 'advanced',
       keywords: ['JSON-RPC', 'WebSocket'],
     },
-    {
-      name: 'AI',
-      level: 'advanced',
-      keywords: ['Gemini-CLI', 'Claude', 'Codex'],
-    },
-    {
-      name: 'Linux',
-      level: 'advanced',
-      keywords: ['Debian', 'Talos', 'RHEL'],
-    },
-    {
-      name: 'Мониторинг',
-      level: 'master',
-      keywords: ['Prometheus', 'Grafana', 'Datadog'],
-    },
-    {
-      name: 'Kubernetes',
-      level: 'advanced',
-      keywords: ['K8S', 'K3S', 'Helm', 'Bare Metal'],
-    },
+    ...personal.skills,
   ],
 };

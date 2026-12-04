@@ -2,8 +2,16 @@ import { Data } from './types';
 import { data as baseData } from './sre-devops-en';
 import { createVariantWork, WorkKey } from './resume-variant-utils';
 import { commonEducation, commonLanguages } from './resume-common-data';
+import * as personal from './personal';
 
 const variantHighlights: Partial<Record<WorkKey, string[]>> = {
+  uspio: [
+    'Set up Grafana alerting for ClickHouse, PostgreSQL, failed jobs and AWX job failures.',
+    'Took part in SIP/OpenSIPS high-availability failover drills covering 13 failure scenarios.',
+    'Rolled out a Kubernetes access gateway with tiered read-only, DBA and admin access, including the AWS cluster.',
+    'Use AI coding agents (Claude Code, Codex) with in-repository agent instructions to speed up incident investigation, infrastructure research and change planning.',
+    'Stack: AWS (EKS, RDS, PrivateLink), Hetzner Cloud, Kubernetes, Grafana, VictoriaMetrics, VictoriaLogs, ClickHouse, PostgreSQL, Kafka, RabbitMQ, OpenSIPS, Ansible/AWX',
+  ],
   trading_startup: [
     'Provided L2/L3 support and led Root Cause Analysis (RCA) for production incidents in a crypto trading platform interfacing directly with major CEXs (Bybit, MEXC) and DEXs (Uniswap).',
     'Created and maintained troubleshooting runbooks for critical exchange API failures (REST/WebSocket drops, rate limiting), reducing triage time during high-volatility market events.',
@@ -48,7 +56,7 @@ export const data: Data = {
   basics: {
     ...baseData.basics,
     label: 'SRE / Technical Support Engineer',
-    summary: `Technical Support / SRE Engineer with a strong focus on Web3 infrastructure, RPC node operations, and enterprise cloud platforms. Hands-on L2/L3 experience diagnosing complex blockchain connectivity issues, REST/WebSocket API degradations, and production Kubernetes clusters. Strong bridge between enterprise B2B clients, SRE, and development teams: I specialize in converting recurring incidents into runbooks, leveraging AI agents for rapid RCA, meeting strict SLAs under pressure, and ensuring maximum uptime during high-volatility events.`,
+    summary: `Technical Support / SRE Engineer with 10+ years in infrastructure operations (since 2016) and a strong focus on Web3 infrastructure, RPC node operations, and enterprise cloud platforms. Hands-on L2/L3 experience diagnosing complex blockchain connectivity issues, REST/WebSocket API degradations, and production Kubernetes clusters. Strong bridge between enterprise B2B clients, SRE, and development teams: I convert recurring incidents into runbooks and alerting, leverage AI agents for rapid RCA, and meet strict SLAs under pressure. Hands-on with AWS, GCP, Kubernetes (CKA/CKS), Terraform, Pulumi, Ansible, PostgreSQL, and CI/CD (GitLab CI, GitHub Actions). Based in Thailand (UTC+7) as a Georgian individual entrepreneur; available for remote full-time, part-time, and B2B contract work.`,
   },
   education: commonEducation,
   languages: commonLanguages,
@@ -60,25 +68,6 @@ export const data: Data = {
       level: 'advanced',
       keywords: ['JSON-RPC', 'WebSocket'],
     },
-    {
-      name: 'AI',
-      level: 'advanced',
-      keywords: ['Gemini-CLI', 'Claude', 'Codex'],
-    },
-    {
-      name: 'Linux',
-      level: 'advanced',
-      keywords: ['Debian', 'Talos', 'RHEL'],
-    },
-    {
-      name: 'Monitoring',
-      level: 'master',
-      keywords: ['Prometheus', 'Grafana', 'Datadog'],
-    },
-    {
-      name: 'Kubernetes',
-      level: 'advanced',
-      keywords: ['K8S', 'K3S', 'Helm', 'Bare Metal'],
-    },
+    ...personal.skills,
   ],
 };

@@ -11,14 +11,15 @@ export interface BuildResumeJsonOptions {
   languages?: { language: string; fluency: string }[];
 }
 
+// The PDF must stay within two pages, so the oldest roles (yandex,
+// rostelecom, restream) are left out here; the website and HeadHunter
+// resumes keep every role.
 const defaultWorkKeys: WorkKey[] = [
+  'uspio',
   'trading_startup',
   'amarkets',
   'gaijin',
-  'yandex',
   'equilibrium',
-  'rostelecom',
-  //'restream',
 ];
 
 const defaultCertificateKeys: Array<keyof Data['certificates']> = [
