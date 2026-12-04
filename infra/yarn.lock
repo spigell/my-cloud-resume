@@ -588,9 +588,9 @@
   integrity sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug==
 
 "@pulumi/gcp@^10.0.0":
-  version "10.5.0"
-  resolved "https://registry.yarnpkg.com/@pulumi/gcp/-/gcp-10.5.0.tgz#c2752953fa3688f5e47d2ec7fb4c575eb4ce994d"
-  integrity sha512-xG4mJ+LXkF6RhwPW2mFyp73znc/+odgLYARQfJHJptPqq5j5FLLB86HrHp59jMD1RgGckE9PLJgQcglGzW4WYQ==
+  version "10.6.0"
+  resolved "https://registry.yarnpkg.com/@pulumi/gcp/-/gcp-10.6.0.tgz#23a8bc24d74842c05bc9ab540cbf3a94416047a5"
+  integrity sha512-MvNKv+Mjz2J8viEeXJ15xDJ/XMQoQV00/rU7B4yx6eBYQfh8VqkONmiUz4U4STiW2Tsd+i2g7VEubimoSpDA8g==
   dependencies:
     "@pulumi/pulumi" "^3.269.0"
     "@types/express" "^4.16.0"
@@ -636,9 +636,9 @@
     upath "^1.1.0"
 
 "@pulumi/pulumi@^3.269.0":
-  version "3.277.0"
-  resolved "https://registry.yarnpkg.com/@pulumi/pulumi/-/pulumi-3.277.0.tgz#612a60c451d3da19b305a83105a3c8578712a22f"
-  integrity sha512-EvvBo55xmGByLRWjIqp24k4vzmPoKmZ6nTmK8EHzRb9veLCNISN3/Fq4RlJxrEt5+HmNkZveEasI+z0UCgkMxw==
+  version "3.279.0"
+  resolved "https://registry.yarnpkg.com/@pulumi/pulumi/-/pulumi-3.279.0.tgz#c4dbd0f547fa4dcbb838c461fcf490419a27465a"
+  integrity sha512-KcUrOZUKIniGJd9vnJThDXSGW24HRW2AexquhXeJLdRNz+GXwB0C/C1wtSVh2Xzjiway1DFgkpjmWrgTQUiozQ==
   dependencies:
     "@grpc/grpc-js" "^1.10.1"
     "@logdna/tail-file" "^2.0.6"
@@ -732,9 +732,9 @@
     minimatch "^10.1.1"
 
 "@types/body-parser@*":
-  version "1.19.6"
-  resolved "https://registry.yarnpkg.com/@types/body-parser/-/body-parser-1.19.6.tgz#1859bebb8fd7dac9918a45d54c1971ab8b5af474"
-  integrity sha512-HLFeCYgz89uk22N5Qg3dvGvsv46B8GLvKKo1zKG4NybA8U2DiEO3w9lqGg29t/tfLRJpJ6iQxnVw4OnB7MoM9g==
+  version "2.2.0"
+  resolved "https://registry.yarnpkg.com/@types/body-parser/-/body-parser-2.2.0.tgz#bc5804c560de83e12af87173259bcbf0561710bc"
+  integrity sha512-2xqOfKcCjEVvPzOqRa3Db4+CzY45+urO0ib+EvtV5G8z2SRhjVsEI8C6fXZjd0gLEszk27Z3UTpSgTI5Nh5QTg==
   dependencies:
     "@types/connect" "*"
     "@types/node" "*"
@@ -781,7 +781,14 @@
   resolved "https://registry.yarnpkg.com/@types/mime/-/mime-1.3.5.tgz#1ef302e01cf7d2b5a0fa526790c9123bf1d06690"
   integrity sha512-/pyBZWSLD2n0dcHE3hq8s8ZvcETHtEuF+3E7XVt0Ig2nvsVQXdghHVcEkIWjy9A0wKfTn97a/PSDYohKIlnP/w==
 
-"@types/node@*", "@types/node@>=13.7.0", "@types/node@^26.0.0":
+"@types/node@*", "@types/node@>=13.7.0":
+  version "26.6.11"
+  resolved "https://registry.yarnpkg.com/@types/node/-/node-26.6.11.tgz#17799a1ddc1edfc99222a906a0952b3c9be8794a"
+  integrity sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==
+  dependencies:
+    undici-types "~8.9.0"
+
+"@types/node@^26.0.0":
   version "26.6.6"
   resolved "https://registry.yarnpkg.com/@types/node/-/node-26.6.6.tgz#9ed7b5817e728ed9216ef7c5b7d373fe3b777104"
   integrity sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==
@@ -1049,7 +1056,16 @@ content-type@^2.1.0:
   resolved "https://registry.yarnpkg.com/content-type/-/content-type-2.1.0.tgz#d9389c43c0a8cf6a355db464d21e07092a40493a"
   integrity sha512-mj7UPXE0jaqaOsukNZRUEfEi2AcL7C/vwmwcHV0O97eO1E1pxBZuyjlZrx5seTaNBg1U6+o35wpa35Qfcc+7ag==
 
-cross-spawn@^7.0.3, cross-spawn@^7.0.6:
+cross-spawn@^7.0.3:
+  version "7.1.2"
+  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.1.2.tgz#3e2739b30512a074fd9d40681f087ec1dc961f43"
+  integrity sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==
+  dependencies:
+    path-key "^3.1.0"
+    shebang-command "^2.0.0"
+    which "^2.0.1"
+
+cross-spawn@^7.0.6:
   version "7.0.6"
   resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.6.tgz#8a58fe78f00dcd70c370451759dfbfaf03e8ee9f"
   integrity sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==
@@ -1263,9 +1279,9 @@ ignore-walk@^8.0.0:
     minimatch "^10.0.3"
 
 import-in-the-middle@^3.0.0:
-  version "3.6.0"
-  resolved "https://registry.yarnpkg.com/import-in-the-middle/-/import-in-the-middle-3.6.0.tgz#d91091979dd022ab5eed619ab5ab82e7f7b348f9"
-  integrity sha512-xRU7hI24S2FhucXtuZXn8EpcOjfVP6iiEQyR0USayPeaOroEmSsNlqnl95866iRdRtkHrd6Q/Z4D14R60au0+A==
+  version "3.7.1"
+  resolved "https://registry.yarnpkg.com/import-in-the-middle/-/import-in-the-middle-3.7.1.tgz#f5fb3cc356761ba906bd8e6287d592b078d3693f"
+  integrity sha512-Bxnb2pIpS1C2PdtpQH6rar03EPLcOWUSb1xH+3MLKcEBwe/OiKide3RzMYbTAiasYjzJriehz5rdPZ5KFJSN6w==
   dependencies:
     cjs-module-lexer "^2.2.0"
     es-module-lexer "^3.0.4"
