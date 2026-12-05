@@ -1025,9 +1025,9 @@ cliui@^8.0.1:
     wrap-ansi "^7.0.0"
 
 cloudflare@^7.0.0:
-  version "7.3.0"
-  resolved "https://registry.yarnpkg.com/cloudflare/-/cloudflare-7.3.0.tgz#1c99ae460b822da0dba1a35bec087a453ece358b"
-  integrity sha512-0P4cMFjzdIe388E57xNCV2wKzv1ZVZqMFu7+p2gsZuggbXs39xTKtXJN8FACkKh+xjLQ7dNruNlT/aT+9ajJtg==
+  version "7.5.0"
+  resolved "https://registry.yarnpkg.com/cloudflare/-/cloudflare-7.5.0.tgz#4db7191134dfc9df506338493cb419db592e5cad"
+  integrity sha512-7r26p4k+FFZn766K/ItIV/XLZ40AUHcsgdMGfUeNvP81sVbIH69CNQE3q6Nwpt/+GBDomWANaYy0ctjnu+eKRg==
 
 cmd-shim@^8.0.0:
   version "8.0.0"
