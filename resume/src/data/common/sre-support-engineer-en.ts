@@ -16,17 +16,21 @@ const variantHighlights: Partial<Record<WorkKey, string[]>> = {
     'Provided L2/L3 support and led Root Cause Analysis (RCA) for production incidents in a crypto trading platform interfacing directly with major CEXs (Bybit, MEXC) and DEXs (Uniswap).',
     'Created and maintained troubleshooting runbooks for critical exchange API failures (REST/WebSocket drops, rate limiting), reducing triage time during high-volatility market events.',
     'Implemented proactive health checks for trading bots and network latency, preventing recurring outages and financial impact.',
+    'Set up metrics, logs and alerts around exchange API calls, order execution and error rates, and tuned alert thresholds to cut noise.',
     'Accelerated incident resolution and RCA by leveraging AI agents (Gemini-CLI, Claude, Codex) to parse complex logs and instantly generate targeted diagnostic scripts.',
     'Stack: Kubernetes (GKE/Talos), Pulumi, Web3.js/Ethers.js, Cloudflare, Prometheus, Node.js, WebSocket/RPC APIs',
   ],
   amarkets: [
     'Diagnosed escalated production issues (PostgreSQL, Redis), reducing MTTR by 20% through standardized troubleshooting playbooks.',
     'Improved handoff quality between support and product teams through clear incident timelines and actionable post-mortems.',
+    'Added automated PostgreSQL health reports (long-running and slow queries, disk usage) and trained developers to work with the databases.',
     'Stack: Kubernetes, AWS, PostgreSQL, Redis, RabbitMQ, Prometheus, Golang, MetaTrader 5',
   ],
   gaijin: [
     'Supported high-load online game backends with a focus on rapid incident response and 99.9% availability.',
-    'Stack: Bare Metal Kubernetes, AWS (RDS/EC2), CentOS, Redis, Graphite, Telegraf, Ansible',
+    'Improved monitoring of critical game components so on-call engineers could isolate performance bottlenecks quickly.',
+    'Mentored on-call engineers, shared incident learnings and proposed an on-call rotation for the web team.',
+    'Stack: Bare Metal Kubernetes, AWS (RDS/EC2), Terraform, Packer, etcd, Redis, Graphite, Ansible',
   ],
   yandex: [
     'Provided Premium L2 Technical Support for Enterprise B2B clients on Yandex Cloud, managing critical escalations for Managed Kubernetes, Compute, and Database services.',
@@ -43,11 +47,11 @@ const variantHighlights: Partial<Record<WorkKey, string[]>> = {
     'Delivered technical support and SRE for public blockchain infrastructure, resolving complex syncing, consensus, and state-corruption issues for ETH (Parity) and EOS (Nodeos) nodes.',
     'Troubleshot JSON-RPC API latency, P2P peer drops, and out-of-sync events, ensuring high validator uptime and stable query performance for Web3 clients.',
     'Improved node recoverability by hardening deployment procedures and writing step-by-step documentation for routine L1/L2 support actions.',
-    'Stack: Ubuntu, AWS, Parity (Ethereum), Nodeos (EOS), Docker Swarm, Prometheus',
+    'Stack: AWS, Parity (Ethereum), Nodeos (EOS), Docker, Ansible, Prometheus, Ubuntu',
   ],
   restream: [
     'Started in monitoring and technical support, processing tickets and triaging incidents in the Interactive TV platform.',
-    'Provisioned and maintained CentOS hosts, tracked configuration via Puppet, and handled first-line diagnostics for service issues.',
+    'Provisioned and maintained CentOS hosts, kept their configuration as code, and handled first-line diagnostics for service issues.',
     'Established foundational expertise in Linux diagnostics, host provisioning, and large-scale monitoring operations.',
   ],
 };
