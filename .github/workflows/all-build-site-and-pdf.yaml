@@ -21,6 +21,12 @@ jobs:
           node-version: 26
       - name: Check connectivity to Simple Icons CDN
         run: curl -I https://cdn.simpleicons.org/telegram
+      - name: Install Roboto font for PDF rendering
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-roboto fontconfig
+          fc-match Roboto
+          test "$(fc-match -f '%{family}\n' Roboto)" = "Roboto"
       - run: yarn install
       - run: yarn build:pdf && yarn build:website-resume
       - uses: actions/upload-artifact@v7
