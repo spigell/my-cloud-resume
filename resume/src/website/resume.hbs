@@ -130,7 +130,11 @@
           </h1>
           <h3 class='mb-0 html-only'>{{basics.label}}</h3>
           <div class='subheading mb-5'>
-            <a href='mailto:{{basics.email}}'>{{basics.email}}</a>
+            <!-- Cloudflare Email Obfuscation would show "[email protected]" to
+                 crawlers, link previews and anything without JavaScript. -->
+            <!--email_off--><a
+              href='mailto:{{basics.email}}'
+            >{{basics.email}}</a><!--/email_off-->
             ·
             {{#each basics.profiles}}<a href='{{url}}'>{{username}}
                 ({{network}})</a>{{#unless @last}} · {{/unless}}{{/each}}
