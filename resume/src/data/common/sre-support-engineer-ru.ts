@@ -59,8 +59,8 @@ export const data: Data = {
     label: 'SRE / Инженер поддержки',
     summary: `Инженер технической поддержки / SRE с опытом эксплуатации инфраструктуры более 10 лет (с 2016 года) и сильным фокусом на Web3-инфраструктуру, эксплуатацию RPC-нод и enterprise cloud платформы. Имею практический опыт уровня L2/L3 в диагностике сложных проблем блокчейн-связности, деградации REST/WebSocket API и продуктивных кластеров Kubernetes. Выступаю связующим звеном между B2B клиентами, SRE и командами разработки: превращаю повторяющиеся инциденты в runbook-процессы и алертинг, использую AI-агентов для быстрого RCA, соблюдаю строгие SLA под давлением. Работаю с AWS, GCP, Kubernetes (CKA/CKS), Terraform, Pulumi, Ansible, PostgreSQL и CI/CD (GitLab CI, GitHub Actions). Проживаю в Таиланде (UTC+7), ИП в Грузии; открыт для удалённой работы: полная или частичная занятость, B2B-контракт.`,
   },
-  education: baseData.education,
-  languages: baseData.languages,
+  education: personal.education.ru,
+  languages: personal.languages.ru,
   work: createVariantWork(variantHighlights, baseData.work),
   certificates: baseData.certificates,
   skills: [
