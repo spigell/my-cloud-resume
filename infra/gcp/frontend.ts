@@ -22,6 +22,9 @@ export function Deploy(bucket: gcp.storage.Bucket) {
       case 'pdf':
         contentType = 'application/pdf';
         break;
+      case 'xml':
+        contentType = 'application/xml';
+        break;
       default:
         contentType = 'text/plain';
         break;

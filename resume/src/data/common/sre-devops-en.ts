@@ -8,6 +8,8 @@ export const data: Data = {
     email: personal.email,
     website: personal.website,
     summary: `SRE/DevOps engineer with 10+ years in infrastructure operations (since 2016), focused on diagnostics, incident resolution, and stability of production systems. Experienced in identifying performance degradation, debugging complex infrastructure issues, and building fault-tolerant environments, including Web3/RPC infrastructure: blockchain nodes and trading platforms connected to exchange REST/WebSocket APIs. Hands-on with AWS, GCP, Kubernetes (CKA/CKS), Terraform, Pulumi, Ansible, PostgreSQL, and CI/CD (GitLab CI, GitHub Actions). Based in Thailand (UTC+7) as a Georgian individual entrepreneur; available for remote full-time, part-time, and B2B contract work.`,
+    description:
+      'SRE / DevOps Engineer with 10+ years in production infrastructure: AWS, GCP, Kubernetes (CKA/CKS), Terraform, Pulumi. Remote: full-time, part-time or contract.',
     profiles: [
       personal.profiles.linkedin,
       personal.profiles.telegram,

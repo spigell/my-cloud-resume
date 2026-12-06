@@ -55,6 +55,9 @@ interface Basics {
   email: string;
   website: string;
   summary: string;
+  // Short text for the website's meta and OpenGraph description (at most
+  // about 160 characters). The website falls back to the label and summary.
+  description?: string;
   profiles: Profile[];
 }
 
