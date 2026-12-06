@@ -13,7 +13,7 @@ THEME_INTL_PATCH := patches/jsonresume-theme-relaxed-intl-text-info.patch
 YAUZL_OVERRIDE := ^3.2.0
 
 clean:
-	rm -rfv frontend/resume.html
+	rm -rfv ../frontend/resume.html
 	rm -rfv jsonresume-theme-relaxed
 
 .build-pdf:
