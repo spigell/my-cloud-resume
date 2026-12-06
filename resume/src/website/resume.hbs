@@ -5,10 +5,19 @@
       name='viewport'
       content='width=device-width, initial-scale=1, shrink-to-fit=no'
     />
-    <meta name='robots' content='noindex' />
-    <meta name='description' content='A simple resume site' />
+    <meta name='description' content='{{metaDescription}}' />
     <meta name='author' content='{{basics.name}}' />
-    <title>{{basics.name}}</title>
+    <title>{{pageTitle}}</title>
+    <link rel='canonical' href='{{canonicalUrl}}' />
+    <meta property='og:type' content='profile' />
+    <meta property='og:title' content='{{pageTitle}}' />
+    <meta property='og:description' content='{{metaDescription}}' />
+    <meta property='og:url' content='{{canonicalUrl}}' />
+    <meta property='profile:first_name' content='{{firstName}}' />
+    <meta property='profile:last_name' content='{{lastName}}' />
+    <meta name='twitter:card' content='summary' />
+    <meta name='twitter:title' content='{{pageTitle}}' />
+    <meta name='twitter:description' content='{{metaDescription}}' />
     <link rel='icon' type='image/x-icon' href='favicon.ico' />
     <!-- Font Awesome icons (free version)-->
     <script

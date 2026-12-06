@@ -101,6 +101,24 @@ const workArray = Object.entries(data.work).map(([key, value]) => ({
   logoClass: workLogos[key] || undefined,
 }));
 
+// Search engines and link previews show these. The description comes from
+// basics.description when a variant sets one, otherwise from the label and
+// the first sentence of the summary, cut to about 160 characters.
+const pageTitle = `${data.basics.name}, ${data.basics.label}`;
+const truncate = (text: string, max: number): string => {
+  if (text.length <= max) {
+    return text;
+  }
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
+};
+const firstSentence = data.basics.summary.split(/(?<=\.)\s/)[0] ?? '';
+const metaDescription = truncate(
+  data.basics.description ?? `${data.basics.label}. ${firstSentence}`,
+  160,
+);
+const canonicalUrl = `${data.basics.website.replace(/\/$/, '')}/resume.html`;
+
 const html = template({
   ...data,
   firstName,
@@ -108,6 +126,9 @@ const html = template({
   workArray,
   summaryHtml,
   certificatesArray,
+  pageTitle,
+  metaDescription,
+  canonicalUrl,
 });
 
 fs.writeFileSync(variantOutputPath, html);
