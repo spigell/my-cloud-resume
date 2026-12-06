@@ -11,6 +11,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test resume/*.test.ts",
     "update:hh-resumes": "tsx ./resume/update-hh-resumes.ts",
     "build:pdf": "cd resume && make build-pdf",
     "build:website-resume": "tsx ./resume/build-website-resume.ts"
