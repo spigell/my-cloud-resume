@@ -1,14 +1,42 @@
-import { Skill, Profile, Certificate } from './types';
+import { Skill, Profile, Certificate, Education, Data } from './types';
 
 export type Name = 'Sergei Chukh' | 'Сергей Чух';
 
 export const website = 'https://sergeichukh.cloud';
 export const email = 'spigelly@gmail.com';
 
-export const education = {
-  studyType: 'Completed',
+// Education and languages for every variant, by resume language.
+const educationDates = {
   startDate: '2009-09-01',
   endDate: '2014-05-01',
+};
+
+export const education: Record<'en' | 'ru', Education> = {
+  en: {
+    institution: 'UGTU',
+    url: 'https://www.ugtu.net',
+    area: 'Development and Operation of Oil and Gas Fields',
+    studyType: 'Completed',
+    ...educationDates,
+  },
+  ru: {
+    institution: 'УГТУ',
+    url: 'https://www.ugtu.net',
+    area: 'Разработка нефтяных и газовых скважин',
+    studyType: 'Высшее',
+    ...educationDates,
+  },
+};
+
+export const languages: Record<'en' | 'ru', Data['languages']> = {
+  en: {
+    russian: { language: 'Russian', fluency: 'Native' },
+    english: { language: 'English', fluency: 'B2' },
+  },
+  ru: {
+    russian: { language: 'Русский', fluency: 'Родной' },
+    english: { language: 'Английский', fluency: 'B2' },
+  },
 };
 
 export const experience = {

@@ -1,7 +1,6 @@
 import { Data } from './types';
 import { data as baseData } from './sre-devops-en';
 import { createVariantWork, WorkKey } from './resume-variant-utils';
-import { commonEducation, commonLanguages } from './resume-common-data';
 import * as personal from './personal';
 
 const variantHighlights: Partial<Record<WorkKey, string[]>> = {
@@ -62,8 +61,8 @@ export const data: Data = {
     label: 'SRE / Technical Support Engineer',
     summary: `Technical Support / SRE Engineer with 10+ years in infrastructure operations (since 2016) and a strong focus on Web3 infrastructure, RPC node operations, and enterprise cloud platforms. Hands-on L2/L3 experience diagnosing complex blockchain connectivity issues, REST/WebSocket API degradations, and production Kubernetes clusters. Strong bridge between enterprise B2B clients, SRE, and development teams: I convert recurring incidents into runbooks and alerting, leverage AI agents for rapid RCA, and meet strict SLAs under pressure. Hands-on with AWS, GCP, Kubernetes (CKA/CKS), Terraform, Pulumi, Ansible, PostgreSQL, and CI/CD (GitLab CI, GitHub Actions). Based in Thailand (UTC+7) as a Georgian individual entrepreneur; available for remote full-time, part-time, and B2B contract work.`,
   },
-  education: commonEducation,
-  languages: commonLanguages,
+  education: personal.education.en,
+  languages: personal.languages.en,
   work: createVariantWork(variantHighlights),
   certificates: baseData.certificates,
   skills: [

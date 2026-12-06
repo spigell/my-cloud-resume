@@ -1,6 +1,5 @@
 import { Data } from './types';
 import * as personal from './personal';
-import { commonEducation, commonLanguages } from './resume-common-data';
 
 export const data: Data = {
   basics: {
@@ -15,8 +14,8 @@ export const data: Data = {
       personal.profiles.github,
     ],
   },
-  education: commonEducation,
-  languages: commonLanguages,
+  education: personal.education.en,
+  languages: personal.languages.en,
   work: {
     uspio: {
       name: 'Uspio LTD',

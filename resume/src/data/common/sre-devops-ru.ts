@@ -14,24 +14,8 @@ export const data: Data = {
       personal.profiles.github,
     ],
   },
-  education: {
-    institution: 'УГТУ',
-    url: 'https://www.ugtu.net',
-    area: 'Разработка нефтяных и газовых скважин',
-    studyType: 'Высшее',
-    startDate: personal.education.startDate,
-    endDate: personal.education.endDate,
-  },
-  languages: {
-    russian: {
-      language: 'Русский',
-      fluency: 'Родной',
-    },
-    english: {
-      language: 'Английский',
-      fluency: 'B2',
-    },
-  },
+  education: personal.education.ru,
+  languages: personal.languages.ru,
   work: {
     uspio: {
       name: 'Uspio LTD',
