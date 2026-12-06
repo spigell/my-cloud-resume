@@ -9,16 +9,36 @@ export interface BuildResumeJsonOptions {
   workKeys?: WorkKey[];
   certificateKeys?: (keyof Data['certificates'])[];
   languages?: { language: string; fluency: string }[];
+  // Keep at most this many highlights per job (most important first in the
+  // data); the stack line is always kept. The website and HeadHunter resumes
+  // always show every highlight.
+  maxHighlights?: number;
 }
 
+const isStackLine = (highlight: string): boolean =>
+  /^(Stack|Стек):/.test(highlight);
+
+const limitHighlights = (
+  highlights: string[] | undefined,
+  maxHighlights: number | undefined,
+): string[] | undefined => {
+  if (!highlights || maxHighlights === undefined) {
+    return highlights;
+  }
+  const bullets = highlights.filter((h) => !isStackLine(h));
+  const stack = highlights.filter(isStackLine);
+  return [...bullets.slice(0, maxHighlights), ...stack];
+};
+
+// The PDF must stay within two pages, so the oldest roles (yandex,
+// rostelecom, restream) are left out here; the website and HeadHunter
+// resumes keep every role.
 const defaultWorkKeys: WorkKey[] = [
+  'uspio',
   'trading_startup',
   'amarkets',
   'gaijin',
-  'yandex',
   'equilibrium',
-  'rostelecom',
-  //'restream',
 ];
 
 const defaultCertificateKeys: Array<keyof Data['certificates']> = [
@@ -33,12 +53,17 @@ export const buildResumeJson = ({
   workKeys = defaultWorkKeys,
   certificateKeys = defaultCertificateKeys,
   languages,
+  maxHighlights,
 }: BuildResumeJsonOptions): string => {
   const work = workKeys
     .map((key) => data.work[key])
     .filter((entry): entry is Data['work'][keyof Data['work']] =>
       Boolean(entry),
-    );
+    )
+    .map((entry) => ({
+      ...entry,
+      highlights: limitHighlights(entry.highlights, maxHighlights),
+    }));
 
   const certificates = certificateKeys
     .map((key) => data.certificates[key])

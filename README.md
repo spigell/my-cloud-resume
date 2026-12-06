@@ -17,6 +17,10 @@ To build another variant, pass its name with `--variant` (or `-v`), for example 
 
 The build writes `resume/artifacts/resume-<variant>.html`. The default variant also writes `resume/artifacts/resume.html`.
 
+## Build the PDF resumes locally
+
+The PDF theme renders with the `Roboto` font (`resume/patches/jsonresume-theme-relaxed-font.patch`). Install `Roboto` locally (for example, `sudo apt-get install fonts-roboto` on Debian/Ubuntu) and verify `fc-match Roboto` resolves to Roboto before running `yarn build:pdf`, so local page breaks match CI.
+
 ## Architecture
 
 This cloud resume is hosted on GCS, served through Cloudflare CDN and the routing is handled by Traefik. All non-GCP infrastructure is deployed in the GKE cluster. The deployment process is automated using GitHub Actions, which builds and deploys the code to the GCS bucket whenever changes are pushed to the `main` branch. Deployment is handled via Pulumi.

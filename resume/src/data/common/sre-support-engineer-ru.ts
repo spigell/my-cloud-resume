@@ -1,23 +1,35 @@
 import { Data } from './types';
 import { data as baseData } from './sre-devops-ru';
-import { commonEducation, commonLanguages } from './resume-common-data';
+import * as personal from './personal';
 import { createVariantWork, WorkKey } from './resume-variant-utils';
 
 const variantHighlights: Partial<Record<WorkKey, string[]>> = {
+  uspio: [
+    'Настроил алертинг в Grafana для ClickHouse, PostgreSQL, упавших задач и сбоев задач AWX.',
+    'Участвовал в учениях по отказоустойчивости SIP/OpenSIPS (13 сценариев отказа).',
+    'Внедрил шлюз доступа к Kubernetes с уровнями read-only, DBA и admin, включая кластер в AWS.',
+    'Использую AI-агентов для программирования (Claude Code, Codex) с инструкциями для агентов в репозиториях, чтобы ускорить расследование инцидентов, исследование инфраструктуры и планирование изменений.',
+    'Стек: AWS (EKS, RDS, PrivateLink), Hetzner Cloud, Kubernetes, Grafana, VictoriaMetrics, VictoriaLogs, ClickHouse, PostgreSQL, Kafka, RabbitMQ, OpenSIPS, Ansible/AWX',
+  ],
   trading_startup: [
     'Обеспечивал поддержку уровня L2/L3 и проводил RCA инцидентов для платформы крипто-трейдинговых ботов, напрямую интегрированной с крупнейшими CEX (Bybit, MEXC) и DEX (Uniswap).',
     'Создавал и актуализировал runbook-документацию по критическим сбоям API бирж (разрывы REST/WebSocket, лимиты запросов), снижая время реакции (triage) во время высокой волатильности рынка.',
     'Внедрил проактивные проверки (health checks) торговых ботов и сетевой задержки, предотвратив повторяющиеся сбои и финансовые потери.',
+    'Настроил метрики, логи и алерты для вызовов API бирж, исполнения ордеров и уровня ошибок, подобрал пороги алертов, чтобы убрать шум.',
     'Ускорил разрешение инцидентов и RCA за счет использования ИИ-агентов (HolmesGPT, Gemini-CLI, Claude, Codex) для анализа сложных логов и мгновенной генерации диагностических скриптов.',
     'Стек: Kubernetes (GKE/Talos), Pulumi, Web3.js/Ethers.js, Cloudflare, Prometheus, Node.js, WebSocket/RPC API',
   ],
   amarkets: [
+    'Диагностировал эскалированные проблемы в продуктивной среде (PostgreSQL, Redis), сократив MTTR на 20% за счёт стандартизированных плейбуков диагностики.',
     'Улучшил качество взаимодействия между поддержкой и разработкой через прозрачный таймлайн инцидентов и системные post-mortem отчеты.',
+    'Добавил автоматические отчёты о состоянии PostgreSQL (долгие и медленные запросы, место на диске) и обучал разработчиков работе с базами данных.',
     'Стек: Kubernetes, AWS, PostgreSQL, Redis, RabbitMQ, Prometheus, Golang, MetaTrader 5',
   ],
   gaijin: [
     'Поддерживал высоконагруженные backend-системы онлайн-игр с фокусом на быстрое реагирование на инциденты и SLA 99.9%.',
-    'Стек: Bare Metal Kubernetes, AWS (RDS/EC2), CentOS, Redis, Graphite, Telegraf, Ansible',
+    'Улучшил мониторинг критичных игровых компонентов, чтобы дежурные инженеры быстро находили узкие места производительности.',
+    'Обучал дежурных инженеров, делился выводами по инцидентам и предложил ротацию дежурств для веб-команды.',
+    'Стек: Bare Metal Kubernetes, AWS (RDS/EC2), Terraform, Packer, etcd, Redis, Graphite, Ansible',
   ],
   yandex: [
     'Обеспечивал премиальную техническую поддержку L2 для Enterprise B2B клиентов в Yandex Cloud, обрабатывая критические эскалации для Managed Kubernetes, Compute и баз данных.',
@@ -32,11 +44,11 @@ const variantHighlights: Partial<Record<WorkKey, string[]>> = {
     'Обеспечивал техническую поддержку и SRE публичной блокчейн-инфраструктуры, устраняя сложные проблемы синхронизации, консенсуса и повреждения состояния для нод ETH (Parity) и EOS (Nodeos).',
     'Диагностировал задержки JSON-RPC API, проблемы P2P-пиринга и события рассинхронизации (out-of-sync), обеспечивая высокий аптайм валидаторов и стабильную производительность запросов для Web3 клиентов.',
     'Повысил восстанавливаемость нод за счет укрепления процедур релиза и написания пошаговой документации для рутинных действий поддержки L1/L2.',
-    'Стек: Ubuntu, AWS, Parity (Ethereum), Nodeos (EOS), Docker Swarm, Prometheus',
+    'Стек: AWS, Parity (Ethereum), Nodeos (EOS), Docker, Ansible, Prometheus, Ubuntu',
   ],
   restream: [
     'Начинал в мониторинге и технической поддержке: обрабатывал заявки и выполнял первичный triage инцидентов в платформе Интерактивного ТВ.',
-    'Выполнял первичную настройку ОС (CentOS) на серверах, вел конфигурационный учет через Puppet и делал первичную диагностику сбоев.',
+    'Выполнял первичную настройку ОС (CentOS) на серверах, вел их конфигурацию как код и делал первичную диагностику сбоев.',
     'Заложил основу технической экспертизы в области диагностики Linux-систем, сопровождения хостов и автоматизации конфигураций.',
   ],
 };
@@ -45,10 +57,10 @@ export const data: Data = {
   basics: {
     ...baseData.basics,
     label: 'SRE / Инженер поддержки',
-    summary: `Инженер технической поддержки / SRE с сильным фокусом на Web3-инфраструктуру, эксплуатацию RPC-нод и enterprise cloud платформы. Имею практический опыт уровня L2/L3 в диагностике сложных проблем блокчейн-связности, деградации REST/WebSocket API и продуктивных кластеров Kubernetes. Выступаю связующим звеном между B2B клиентами, SRE и командами разработки: специализируюсь на преобразовании повторяющихся инцидентов в runbook-процессы, использовании AI-агентов для быстрого RCA, соблюдении строгих SLA под давлением и обеспечении максимального аптайма во время высокой волатильности рынков.`,
+    summary: `Инженер технической поддержки / SRE с опытом эксплуатации инфраструктуры более 10 лет (с 2016 года) и сильным фокусом на Web3-инфраструктуру, эксплуатацию RPC-нод и enterprise cloud платформы. Имею практический опыт уровня L2/L3 в диагностике сложных проблем блокчейн-связности, деградации REST/WebSocket API и продуктивных кластеров Kubernetes. Выступаю связующим звеном между B2B клиентами, SRE и командами разработки: превращаю повторяющиеся инциденты в runbook-процессы и алертинг, использую AI-агентов для быстрого RCA, соблюдаю строгие SLA под давлением. Работаю с AWS, GCP, Kubernetes (CKA/CKS), Terraform, Pulumi, Ansible, PostgreSQL и CI/CD (GitLab CI, GitHub Actions). Проживаю в Таиланде (UTC+7), ИП в Грузии; открыт для удалённой работы: полная или частичная занятость, B2B-контракт.`,
   },
-  education: commonEducation,
-  languages: commonLanguages,
+  education: baseData.education,
+  languages: baseData.languages,
   work: createVariantWork(variantHighlights, baseData.work),
   certificates: baseData.certificates,
   skills: [
@@ -57,25 +69,6 @@ export const data: Data = {
       level: 'advanced',
       keywords: ['JSON-RPC', 'WebSocket'],
     },
-    {
-      name: 'AI',
-      level: 'advanced',
-      keywords: ['Gemini-CLI', 'Claude', 'Codex'],
-    },
-    {
-      name: 'Linux',
-      level: 'advanced',
-      keywords: ['Debian', 'Talos', 'RHEL'],
-    },
-    {
-      name: 'Мониторинг',
-      level: 'master',
-      keywords: ['Prometheus', 'Grafana', 'Datadog'],
-    },
-    {
-      name: 'Kubernetes',
-      level: 'advanced',
-      keywords: ['K8S', 'K3S', 'Helm', 'Bare Metal'],
-    },
+    ...personal.skills,
   ],
 };
