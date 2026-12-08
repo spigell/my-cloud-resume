@@ -21,7 +21,7 @@ export class HeadHunterAPI {
     });
   }
 
-  async updateResume(resumeId: string, data: string): Promise<any> {
+  async updateResume(resumeId: string, data: string): Promise<number> {
     const response = await this.axiosInstance.put(`/resumes/${resumeId}`, data);
     return response.status;
   }
