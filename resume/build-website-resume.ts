@@ -58,11 +58,14 @@ const template = Handlebars.compile(templateSource);
 const [firstName, ...rest] = data.basics.name.split(' ');
 const lastName = rest.join(' ');
 
-const summaryHtml = data.basics.summary
-  .split('\n')
-  .map((l: string) => l.trim())
-  .filter(Boolean)
-  .join('<br />');
+const linesToHtml = (text: string): string =>
+  text
+    .split('\n')
+    .map((l: string) => l.trim())
+    .filter(Boolean)
+    .join('<br />');
+
+const summaryHtml = linesToHtml(data.basics.summary);
 
 const workLogos: Record<string, string> = {
   amarkets: 'logo-amarkets',
@@ -87,11 +90,7 @@ const certificatesArray = Object.entries(data.certificates).map(
 
 const workArray = Object.entries(data.work).map(([key, value]) => ({
   ...value,
-  summaryHtml: value.summary
-    .split('\n')
-    .map((l: string) => l.trim())
-    .filter(Boolean)
-    .join('<br />'),
+  summaryHtml: linesToHtml(value.summary),
   logoClass: workLogos[key] || undefined,
 }));
 
