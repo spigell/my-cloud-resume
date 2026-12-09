@@ -45,12 +45,6 @@ const canonicalOutputPath = path.join(artifactDir, 'resume.html');
 
 fs.mkdirSync(artifactDir, { recursive: true });
 
-Handlebars.registerHelper('nl2br', (text: string) => {
-  return new Handlebars.SafeString(
-    Handlebars.escapeExpression(text).replace(/\n/g, '<br />'),
-  );
-});
-
 Handlebars.registerHelper('formatDateRange', (start: string, end?: string) => {
   return end ? `${start} - ${end}` : start;
 });
