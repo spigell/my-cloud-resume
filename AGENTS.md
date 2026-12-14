@@ -1,7 +1,7 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-Frontend assets live in `frontend/`, containing `resume.html`, `styles.css`, and `scripts.js` that Cloudflare serves from the GCS bucket. All resume data and builders are under `resume/`; TypeScript sources in `resume/src` render HTML/PDF artifacts into `resume/artifacts/`. Infrastructure configuration (Pulumi stacks, manifests, helper charts) resides in `infra/`, while `backend/gcs-proxy/` is a git submodule of the upstream https://github.com/domZippilli/gcs-proxy-cloud-run.git (deployed by `infra/gcp/gcs-proxy.ts`). A fresh clone leaves it empty until you run `git submodule update --init`; do not edit its code in this repository. Images for documentation and SEO live in `img/`.
+Tracked frontend assets such as `styles.css` and `scripts.js` live in `frontend/` and are served by Cloudflare from the GCS bucket. `frontend/resume.html` is generated for local preview and excluded from Git. All resume data and builders are under `resume/`; TypeScript sources in `resume/src` render HTML/PDF artifacts into `resume/artifacts/`. Infrastructure configuration (Pulumi stacks, manifests, helper charts) resides in `infra/`, while `backend/gcs-proxy/` is a git submodule of the upstream https://github.com/domZippilli/gcs-proxy-cloud-run.git (deployed by `infra/gcp/gcs-proxy.ts`). A fresh clone leaves it empty until you run `git submodule update --init`; do not edit its code in this repository. Images for documentation and SEO live in `img/`.
 
 ## Build, Test, and Development Commands
 - `yarn install` – installs the shared TypeScript toolchain (tsx, prettier).
