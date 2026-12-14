@@ -1,24 +1,9 @@
 import fs from 'fs';
 import path from 'path';
+import { getArgValue } from './src/cli-args';
 import { HeadHunterAPI } from './src/headhunter/headhunter';
 import { HeadhunterResumeInfo } from './src/data/headhunter/types';
 import { uploadHhResumes } from './upload-hh-resumes';
-
-const getArgValue = (flags: string[]): string | undefined => {
-  let result: string | undefined;
-
-  for (let i = 0; i < process.argv.length; i += 1) {
-    if (flags.includes(process.argv[i])) {
-      const nextValue = process.argv[i + 1];
-      if (!nextValue || nextValue.startsWith('-')) {
-        throw new Error(`Missing value for ${process.argv[i]}`);
-      }
-      result = nextValue;
-    }
-  }
-
-  return result;
-};
 
 const isPlaceholderResumeId = (resumeId: string): boolean =>
   resumeId.startsWith('TODO-') || resumeId.includes('PLACEHOLDER');

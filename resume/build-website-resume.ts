@@ -1,23 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import Handlebars from 'handlebars';
+import { getArgValue } from './src/cli-args';
 import { Data, Skill } from './src/data/common/types';
-
-const getArgValue = (flags: string[]): string | undefined => {
-  let result: string | undefined;
-
-  for (let i = 0; i < process.argv.length; i += 1) {
-    if (flags.includes(process.argv[i])) {
-      const nextValue = process.argv[i + 1];
-      if (!nextValue || nextValue.startsWith('-')) {
-        throw new Error(`Missing value for ${process.argv[i]}`);
-      }
-      result = nextValue;
-    }
-  }
-
-  return result;
-};
 
 const variantFlag = getArgValue(['--variant', '-v']);
 const variant = variantFlag ?? process.env.RESUME_VARIANT ?? 'sre-devops-en';
