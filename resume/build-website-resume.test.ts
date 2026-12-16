@@ -2,6 +2,20 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { test } from 'node:test';
+import { truncateDescription } from './truncate-description';
+
+test('preserves a long first word within the description limit', () => {
+  const description = `${'a'.repeat(170)} trailing words`;
+
+  assert.equal(truncateDescription(description, 160), `${'a'.repeat(159)}…`);
+});
+
+test('keeps the word boundary when one fits within the limit', () => {
+  assert.equal(
+    truncateDescription(`${'a'.repeat(150)} unbrokenword beyond`, 160),
+    `${'a'.repeat(150)}…`,
+  );
+});
 
 test('rejects missing variant flag values', () => {
   for (const args of [['--variant'], ['-v', '--variant']]) {
