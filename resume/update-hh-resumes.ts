@@ -3,10 +3,7 @@ import path from 'path';
 import { getArgValue } from './src/cli-args';
 import { HeadHunterAPI } from './src/headhunter/headhunter';
 import { HeadhunterResumeInfo } from './src/data/headhunter/types';
-import { uploadHhResumes } from './upload-hh-resumes';
-
-const isPlaceholderResumeId = (resumeId: string): boolean =>
-  resumeId.startsWith('TODO-') || resumeId.includes('PLACEHOLDER');
+import { isPlaceholderResumeId, uploadHhResumes } from './upload-hh-resumes';
 
 const defaultVariants = [
   'sre-devops-ru',

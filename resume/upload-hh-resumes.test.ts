@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { AxiosError, type AxiosResponse } from 'axios';
-import { uploadHhResumes } from './upload-hh-resumes';
+import { isPlaceholderResumeId, uploadHhResumes } from './upload-hh-resumes';
 
 test('waits for pending uploads and reports each variant after a failure', async () => {
   const logs: unknown[][] = [];
@@ -87,4 +87,23 @@ test('reports rejected values that are not errors', async () => {
   assert.deepEqual(await captureUploadErrors(detail), [
     ['Failed to update variant "failed-ru" (first):', detail],
   ]);
+});
+
+test('treats an id starting with TODO- as a placeholder', () => {
+  assert.equal(isPlaceholderResumeId('TODO-sre-devops-en'), true);
+});
+
+test('treats an id containing PLACEHOLDER as a placeholder', () => {
+  assert.equal(isPlaceholderResumeId('resume-PLACEHOLDER-id'), true);
+});
+
+test('accepts a real-looking hex resume id', () => {
+  assert.equal(
+    isPlaceholderResumeId('0123456789abcdef0123456789abcdef01234567'),
+    false,
+  );
+});
+
+test('accepts an id with TODO- not at the start', () => {
+  assert.equal(isPlaceholderResumeId('resume-TODO-1'), false);
 });
