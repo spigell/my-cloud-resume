@@ -1,6 +1,9 @@
 import { isAxiosError } from 'axios';
 import { HeadhunterResumeInfo } from './src/data/headhunter/types';
 
+export const isPlaceholderResumeId = (resumeId: string): boolean =>
+  resumeId.startsWith('TODO-') || resumeId.includes('PLACEHOLDER');
+
 type ResumeUpload = { variant: string; resume: HeadhunterResumeInfo };
 
 function describeUploadError(err: unknown): unknown {
