@@ -68,7 +68,7 @@ jobs:
         run: pulumi config set --path my-cloud-resume:resume.gcp.gcs.proxy.image ${{ steps.docker-tag.outputs.TAG }} -s production
         env:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
-      - uses: devops-infra/action-commit-push@a419a3f417a915e3e1feb68d2f670eded95d37fe # v1.5.1
+      - uses: devops-infra/action-commit-push@78106b1da751a2b2e4c09d2477c08edfb34cd206 # v1.5.2
         id: commit-push
         with:
           github_token: "${{ github.token }}"
