@@ -16,7 +16,7 @@ export const education: Record<'en' | 'ru', Education> = {
     institution: 'UGTU',
     url: 'https://www.ugtu.net',
     area: 'Development and Operation of Oil and Gas Fields',
-    studyType: 'Completed',
+    studyType: 'Specialist',
     ...educationDates,
   },
   ru: {
@@ -66,7 +66,7 @@ export const experience = {
   },
   selfemployed: {
     startDate: '2024-12',
-    endDate: '2026-06',
+    endDate: '2025-07',
     stack: [
       'GCP (GKE)',
       'Talos',
@@ -153,8 +153,8 @@ export const experience = {
     ],
   },
   restream: {
-    startDate: '2016-02',
-    endDate: '2018-10',
+    startDate: '2015-12',
+    endDate: '2018-09',
     stack: [],
   },
 } as const;
