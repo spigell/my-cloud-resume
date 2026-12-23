@@ -136,7 +136,7 @@ export const data: Data = {
       website: 'https://equilibrium.io',
     },
     restream: {
-      name: 'Restream',
+      name: 'Rostelecom',
       position: 'Technical Support Engineer',
       location: 'Moscow',
       startDate: personal.experience.restream.startDate,
