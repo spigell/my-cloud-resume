@@ -57,7 +57,7 @@ jobs:
       - name: Install pulumi cli
         uses: pulumi/actions@v7
         with:
-          pulumi-version: 3.142.0
+          pulumi-version: 3.267.0
       # Need to update pulumi configuration. Setting a plain value only needs
       # the gs:// backend from infra/Pulumi.yaml (the stack must exist); it
       # does not decrypt the KMS secrets or run the Node program, so no

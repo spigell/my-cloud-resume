@@ -43,7 +43,7 @@ jobs:
       - name: Install pulumi cli
         uses: pulumi/actions@v7
         with:
-          pulumi-version: 3.142.0
+          pulumi-version: 3.267.0
       - name: Wait for builds
         uses: lewagon/wait-on-check-action@v1.9.1
         with:
