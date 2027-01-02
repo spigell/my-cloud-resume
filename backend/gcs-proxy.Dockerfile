@@ -7,7 +7,7 @@
 # Build context: the submodule directory, e.g.
 #   docker build -f backend/gcs-proxy.Dockerfile backend/gcs-proxy
 
-FROM golang:1.27-trixie@sha256:430985542100b871e108ccc00e8dcc5eef08ca14ee5825e98ebf563d8ffec4ee AS builder
+FROM golang:1.27-trixie@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50 AS builder
 
 WORKDIR /app
 
